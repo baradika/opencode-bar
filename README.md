@@ -27,7 +27,7 @@ See [NOTICE](NOTICE).
 
 ### Automatic (recommended)
 
-macOS and Linux:
+Linux:
 
 ```bash
 curl -fsSL https://github.com/baradika/opencode-bar/releases/latest/download/install.sh | sh
@@ -62,12 +62,12 @@ release: `... | sh -s -- --tag v2.3.5`.
 
    | File | Machine |
    |---|---|
-   | `opencode-bar-darwin-arm64` | macOS, Apple Silicon |
-   | `opencode-bar-darwin-x64` | macOS, Intel |
    | `opencode-bar-linux-x64` | Linux, x86_64 |
    | `opencode-bar-linux-arm64` | Linux, ARM64 |
    | `opencode-bar-windows-x64.exe` | Windows, x86_64 |
    | `opencode-bar-windows-arm64.exe` | Windows, ARM64 |
+
+   macOS builds are not published yet.
 
 2. **Verify it** (optional, but it tells you the download finished):
 
@@ -80,18 +80,11 @@ release: `... | sh -s -- --tag v2.3.5`.
 
    ```bash
    mkdir -p ~/.local/bin
-   mv ~/Downloads/opencode-bar-darwin-arm64 ~/.local/bin/opencode-bar
+   mv ~/Downloads/opencode-bar-linux-x64 ~/.local/bin/opencode-bar
    chmod +x ~/.local/bin/opencode-bar
    ```
 
-   macOS may block the first start, because the file is not signed with a paid Apple certificate.
-   Clear the flag once:
-
-   ```bash
-   xattr -dr com.apple.quarantine ~/.local/bin/opencode-bar
-   ```
-
-   Or try to open it, then use **System Settings > Privacy & Security > Open Anyway**. Windows:
+   Windows:
 
    ```powershell
    New-Item -ItemType Directory -Force "$env:USERPROFILE\bin" | Out-Null
