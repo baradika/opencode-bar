@@ -96,7 +96,7 @@ release: `... | sh -s -- --tag v2.3.5`.
 4. **Make it callable** (once):
 
    ```bash
-   echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc   # macOS
+   echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc   # zsh
    echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc  # Linux
    source ~/.zshrc      # or ~/.bashrc
    ```
