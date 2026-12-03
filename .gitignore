@@ -1,0 +1,16 @@
+# The binary is published as a release asset, not tracked: GitHub refuses files over 100 MB
+# and this one is ~190 MB. Everything except the text files below stays out of git.
+*
+!.gitignore
+!.gitattributes
+!README.md
+!LICENSE
+!NOTICE
+!install.sh
+!install.cmd
+!install.ps1
+!.github/
+!.github/ISSUE_TEMPLATE/
+!.github/ISSUE_TEMPLATE/*.yml
+!media/
+!media/*

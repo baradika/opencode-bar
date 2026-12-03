@@ -1,0 +1,166 @@
+# opencode-bar
+
+An unofficial [opencode](https://github.com/anomalyco/opencode) build that keeps a free-tier turn
+moving. It prepares a free account for you on the first run and then keeps working from a pool of
+them, so you do not bring your own account and you do not set anything up by hand.
+
+All credit for the editor, the TUI and the whole foundation goes to the opencode project
+(<https://github.com/anomalyco/opencode>). This is a build on top of it, not a fork of its authors.
+See [NOTICE](NOTICE).
+
+## What it does
+
+- You run `opencode-bar` and get the usual opencode TUI, with your own settings and folders.
+- The first run spends a short moment preparing a free account for you ("setting up your account"),
+  then opens the TUI and keeps preparing more in the background while you work.
+- Requests go out on a free key taken in turn from that pool, so a key that temporarily runs out is
+  skipped. This happens silently: the screen does not change.
+- If the moment is bad for the whole network, it reconnects by itself and carries on with the same
+  request. It writes what it did to a log instead of into your chat.
+- Its free models appear in the model picker with a `TH-` prefix, and one of them is selected for you
+  as soon as the first account is ready.
+- Nothing is asked of you: no sign-up page, no key to paste. The one thing it needs from the machine
+  is Node.js 20 or newer, used by the account helper on the first run. If it is missing, the setup
+  screen says so instead of opening a chat that cannot answer.
+
+## Install
+
+### Automatic (recommended)
+
+macOS and Linux:
+
+```bash
+curl -fsSL https://github.com/baradika/opencode-bar/releases/latest/download/install.sh | sh
+```
+
+If `curl` is not installed, use `wget`:
+
+```bash
+wget -qO- https://github.com/baradika/opencode-bar/releases/latest/download/install.sh | sh
+```
+
+Windows (PowerShell):
+
+```powershell
+$p = "$env:TEMP\opencode-bar-install.cmd"
+Invoke-WebRequest -UseBasicParsing -Uri "https://github.com/baradika/opencode-bar/releases/latest/download/install.cmd" -OutFile $p
+Unblock-File $p
+& $p
+```
+
+The installer picks the file for your machine, checks it, installs it to `~/.local/bin` (Windows:
+`%USERPROFILE%\bin`), puts that folder on your `PATH`, and prints the version. Run the same command
+again later to upgrade.
+
+Want to look first? Add `--check` to see what it would do, or `--dry-run` to see the plan. To pin a
+release: `... | sh -s -- --tag v2.3.5`.
+
+### By hand
+
+1. **Download** the file for your machine from the
+   [latest release](https://github.com/baradika/opencode-bar/releases/latest), plus `SHA256SUMS`:
+
+   | File | Machine |
+   |---|---|
+   | `opencode-bar-darwin-arm64` | macOS, Apple Silicon |
+   | `opencode-bar-darwin-x64` | macOS, Intel |
+   | `opencode-bar-linux-x64` | Linux, x86_64 |
+   | `opencode-bar-linux-arm64` | Linux, ARM64 |
+   | `opencode-bar-windows-x64.exe` | Windows, x86_64 |
+   | `opencode-bar-windows-arm64.exe` | Windows, ARM64 |
+
+2. **Verify it** (optional, but it tells you the download finished):
+
+   ```bash
+   cd ~/Downloads
+   shasum -a 256 -c SHA256SUMS --ignore-missing     # Linux: sha256sum -c SHA256SUMS
+   ```
+
+3. **Install it**:
+
+   ```bash
+   mkdir -p ~/.local/bin
+   mv ~/Downloads/opencode-bar-darwin-arm64 ~/.local/bin/opencode-bar
+   chmod +x ~/.local/bin/opencode-bar
+   ```
+
+   macOS may block the first start, because the file is not signed with a paid Apple certificate.
+   Clear the flag once:
+
+   ```bash
+   xattr -dr com.apple.quarantine ~/.local/bin/opencode-bar
+   ```
+
+   Or try to open it, then use **System Settings > Privacy & Security > Open Anyway**. Windows:
+
+   ```powershell
+   New-Item -ItemType Directory -Force "$env:USERPROFILE\bin" | Out-Null
+   Move-Item "$env:USERPROFILE\Downloads\opencode-bar-windows-x64.exe" `
+             "$env:USERPROFILE\bin\opencode-bar.exe"
+   Unblock-File "$env:USERPROFILE\bin\opencode-bar.exe"
+   ```
+
+4. **Make it callable** (once):
+
+   ```bash
+   echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc   # macOS
+   echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc  # Linux
+   source ~/.zshrc      # or ~/.bashrc
+   ```
+
+   Windows: `setx PATH "$env:USERPROFILE\bin;$env:Path"`, then open a new terminal.
+
+5. **Run it**:
+
+   ```bash
+   opencode-bar
+   ```
+
+## Using it
+
+```bash
+opencode-bar                                         # the TUI
+opencode-bar run "explain what this repository does" # one-shot, no TUI
+opencode-bar service restart                         # after replacing the binary with a newer build
+```
+
+After the first run, the account helper is already installed, so later starts skip the setup screen
+and open the TUI straight away.
+
+## Where things live
+
+```
+~/.config/opencode/tjk-hop-pool.txt     the free accounts it rotates over
+~/.config/opencode/tjk-hop-harvest/     leftover output from the account helper
+~/.config/opencode/tjk-proxies.txt      optional proxy list it rotates over
+~/.opencode-registrar/                  the account helper itself (installed on first use)
+~/.local/share/opencode/tjk-hop-warp/   what it did when it reconnected, in warp.log
+```
+
+After upgrading the binary, run `opencode-bar service restart` once: a running process keeps the
+code it already loaded.
+
+To remove everything: delete `~/.local/bin/opencode-bar`, then those files and folders.
+
+## Troubleshooting
+
+- **The setup screen says Node.js is missing.** The account helper needs Node.js 20 or newer. Install
+  it from <https://nodejs.org>, then run `opencode-bar` again.
+- **A turn stops or retries on its own.** That is the rotation doing its job, usually because a key
+  ran out or the network was busy. It does not change your chat. What it did is written to
+  `~/.local/share/opencode/tjk-hop-warp/warp.log`.
+- **It still cannot answer after a while.** Check the pool file
+  `~/.config/opencode/tjk-hop-pool.txt` is not empty, then restart with
+  `opencode-bar service restart`.
+- **Alpine or another musl Linux.** The release ships glibc builds only. There is no musl asset.
+- **You upgraded the binary and nothing changed.** Run `opencode-bar service restart` once, because a
+  running process keeps the code it already loaded.
+
+When you open an issue, use the [bug report template](.github/ISSUE_TEMPLATE/bug-report.yml) and
+include the exact version and error text.
+
+## License
+
+MIT, inherited from the [upstream project](https://github.com/anomalyco/opencode). `LICENSE` must
+travel with any binary taken from here; `NOTICE` lists third-party components and the
+non-affiliation statement.
