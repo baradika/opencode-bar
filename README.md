@@ -130,11 +130,11 @@ and open the TUI straight away.
 ## Where things live
 
 ```
-~/.config/opencode/tjk-hop-pool.txt     the free accounts it rotates over
-~/.config/opencode/tjk-hop-harvest/     leftover output from the account helper
-~/.config/opencode/tjk-proxies.txt      optional proxy list it rotates over
-~/.opencode-registrar/                  the account helper itself (installed on first use)
-~/.local/share/opencode/tjk-hop-warp/   what it did when it reconnected, in warp.log
+~/.config/opencode/bara-hop-pool.txt     the free accounts it rotates over
+~/.config/opencode/bara-hop-harvest/     leftover output from the account helper
+~/.config/opencode/bara-proxies.txt      optional proxy list it rotates over
+~/.opencode-registrar/                   the account helper itself (installed on first use)
+~/.local/share/opencode/bara-hop-warp/   what it did when it reconnected, in warp.log
 ```
 
 After upgrading the binary, run `opencode-bar service restart` once: a running process keeps the
@@ -148,9 +148,9 @@ To remove everything: delete `~/.local/bin/opencode-bar`, then those files and f
   it from <https://nodejs.org>, then run `opencode-bar` again.
 - **A turn stops or retries on its own.** That is the rotation doing its job, usually because a key
   ran out or the network was busy. It does not change your chat. What it did is written to
-  `~/.local/share/opencode/tjk-hop-warp/warp.log`.
+  `~/.local/share/opencode/bara-hop-warp/warp.log`.
 - **It still cannot answer after a while.** Check the pool file
-  `~/.config/opencode/tjk-hop-pool.txt` is not empty, then restart with
+  `~/.config/opencode/bara-hop-pool.txt` is not empty, then restart with
   `opencode-bar service restart`.
 - **Alpine or another musl Linux.** The release ships glibc builds only. There is no musl asset.
 - **You upgraded the binary and nothing changed.** Run `opencode-bar service restart` once, because a
