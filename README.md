@@ -23,6 +23,22 @@ See [NOTICE](NOTICE).
   is Node.js 20 or newer, used by the account helper on the first run. If it is missing, the setup
   screen says so instead of opening a chat that cannot answer.
 
+## Requirements
+
+The binary is self-contained. The account helper that it installs on the first run is not, so
+the machine needs:
+
+- Node.js 20 or newer, with npm. The helper is a Node program.
+- Internet access: to fetch the helper from GitHub, to the npm registry and the Playwright browser
+  download (about 40 MB plus a browser), and to the model providers.
+- A Chromium based browser and the libraries it links against. The helper drives Chromium headless
+  to create the accounts. A normal desktop usually has one already. A fresh or minimal Linux,
+  including a new WSL distro, usually does not, and the setup then stops at "setting up your
+  account" until it is there.
+- bash on Linux. On Windows the helper is started through bash as well, so use WSL or Git Bash.
+
+curl or wget is only needed for the automatic installer. There is no Python involved.
+
 ## Install
 
 ### Automatic (recommended)
@@ -139,6 +155,17 @@ To remove everything: delete `~/.local/bin/opencode-bar`, then those files and f
 
 - **The setup screen says Node.js is missing.** The account helper needs Node.js 20 or newer. Install
   it from <https://nodejs.org>, then run `opencode-bar` again.
+- **It hangs on "setting up your account" on a fresh or minimal Linux, including a new WSL
+  install.** The helper needs Chromium and the libraries it links against. Install them once:
+
+  ```bash
+  cd ~/.opencode-registrar
+  sudo npx playwright install-deps chromium
+  npx playwright install chromium
+  ```
+
+  Then run `opencode-bar` again. Installing Google Chrome from its `.deb` also works. The details
+  are in [Requirements](#requirements).
 - **A turn stops or retries on its own.** That is the rotation doing its job, usually because a key
   ran out or the network was busy. It does not change your chat. What it did is written to
   `~/.local/share/opencode/bara-hop-warp/warp.log`.
