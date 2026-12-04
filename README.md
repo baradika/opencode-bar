@@ -13,9 +13,9 @@ See [NOTICE](NOTICE).
 - You run `opencode-bar` and get the usual opencode TUI, with your own settings and folders.
 - The first run spends a short moment preparing a free account for you ("setting up your account"),
   then opens the TUI and keeps preparing more in the background while you work.
-- Requests go out on a free key taken in turn from that pool. If the key it picked is out of quota
-  for the moment, the turn stops right away and says so instead of waiting the limit out, and your
-  next message picks up with the next key.
+- Requests go out on a free key taken in turn from that pool. If a key is out of quota for the
+  moment, the turn moves on to the next key after about a second, so it usually keeps going. If the
+  whole pool is out, the turn stops and says so.
 - If the moment is bad for the whole network, it reconnects by itself and carries on with the same
   request. It writes what it did to a log instead of into your chat.
 - Its free models appear in the model picker with a `TH-` prefix, and one of them is selected for you
@@ -70,7 +70,7 @@ The installer picks the file for your machine, checks it, installs it to `~/.loc
 again later to upgrade.
 
 Want to look first? Add `--check` to see what it would do, or `--dry-run` to see the plan. To pin a
-release: `... | sh -s -- --tag v2.3.6`.
+release: `... | sh -s -- --tag v2.3.7`.
 
 ### By hand
 
@@ -167,9 +167,8 @@ To remove everything: delete `~/.local/bin/opencode-bar`, then those files and f
 
   Then run `opencode-bar` again. Installing Google Chrome from its `.deb` also works. The details
   are in [Requirements](#requirements).
-- **A turn stops and says the key is rate limited.** The key it used was out of quota for the moment,
-  so it stops right away instead of waiting the limit out. Send the message again and it moves on to
-  the next key in the pool.
+- **A turn stops and says the key is rate limited.** Every key in the pool was out of quota at that
+  moment, so it stopped after a short wait instead of sitting on the limit. Try again once it clears.
 - **It reconnected on its own during a turn.** That is the rotation taking a fresh address when the
   network was bad for the whole pool. It does not change your chat, and it writes what it did to
   `~/.local/share/opencode/bara-hop-warp/warp.log`.
