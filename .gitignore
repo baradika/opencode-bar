@@ -14,3 +14,5 @@
 !.github/ISSUE_TEMPLATE/*.yml
 !media/
 !media/*
+
+!SECURITY.md
