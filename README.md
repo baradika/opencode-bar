@@ -22,6 +22,9 @@ See [NOTICE](NOTICE).
   writes what it did to a log instead of into your chat.
 - Its free models appear in the model picker with a `TH-` prefix, and one of them is selected for you
   as soon as the first account is ready.
+- On top of the usual TUI there are a few extras: `/combo` builds a set of models that rotate turn
+  by turn, and `/settings` adds the Caveman and Ponytail reply styles and the RTK token saver. All
+  of them are off until you turn them on.
 - Nothing is asked of you: no sign-up page, no key to paste. The one thing it needs from the machine
   is Node.js 20 or newer, used by the account helper on the first run. If it is missing, the setup
   screen says so instead of opening a chat that cannot answer.
@@ -72,7 +75,7 @@ The installer picks the file for your machine, checks it, installs it to `~/.loc
 again later to upgrade.
 
 Want to look first? Add `--check` to see what it would do, or `--dry-run` to see the plan. To pin a
-release: `... | sh -s -- --tag v2.3.9`.
+release: `... | sh -s -- --tag v2.4.6`.
 
 ### By hand
 
