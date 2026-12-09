@@ -14,8 +14,9 @@ See [NOTICE](NOTICE).
 - The first run spends a short moment preparing a free account for you ("setting up your account"),
   then opens the TUI and keeps preparing more in the background while you work.
 - Requests go out on a free key taken in turn from that pool. If a key is out of quota for the
-  moment, the turn moves on to the next key after about a second, so it usually keeps going. If the
-  whole pool is out, the turn stops and says so.
+  moment, the turn moves on to the next key after about a second, so it usually keeps going. A key
+  whose account has already used its weekly free allowance is skipped the same way, and the turn
+  looks further down the pool before giving up. If the whole pool is out, the turn stops and says so.
 - If the moment is bad for the whole network, or too many free accounts from one address trip the
   provider's shared-address limit, it reconnects by itself and carries on with the same request. It
   writes what it did to a log instead of into your chat.
@@ -71,7 +72,7 @@ The installer picks the file for your machine, checks it, installs it to `~/.loc
 again later to upgrade.
 
 Want to look first? Add `--check` to see what it would do, or `--dry-run` to see the plan. To pin a
-release: `... | sh -s -- --tag v2.3.8`.
+release: `... | sh -s -- --tag v2.3.9`.
 
 ### By hand
 
