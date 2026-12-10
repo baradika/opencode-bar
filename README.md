@@ -75,7 +75,7 @@ The installer picks the file for your machine, checks it, installs it to `~/.loc
 again later to upgrade.
 
 Want to look first? Add `--check` to see what it would do, or `--dry-run` to see the plan. To pin a
-release: `... | sh -s -- --tag v2.4.6`.
+release: `... | sh -s -- --tag v2.4.7`.
 
 ### By hand
 
@@ -145,8 +145,9 @@ and open the TUI straight away.
 ## Where things live
 
 ```
-~/.config/opencode/bara-hop-pool.txt     the free accounts it rotates over
-~/.config/opencode/bara-hop-harvest/     leftover output from the account helper
+~/.config/opencode/bara-pool.txt         the free accounts it rotates over
+~/.config/opencode/harvest/              accounts the helper made, and its run logs under runs/
+~/.config/opencode/bara-setup.log        what setup is doing, and what it is missing
 ~/.config/opencode/bara-proxies.txt      optional proxy list it rotates over
 ~/.opencode-registrar/                   the account helper itself (installed on first use)
 ~/.local/share/opencode/bara-hop-warp/   what it did when it reconnected, in warp.log
@@ -172,6 +173,10 @@ To remove everything: delete `~/.local/bin/opencode-bar`, then those files and f
 
   Then run `opencode-bar` again. Installing Google Chrome from its `.deb` also works. The details
   are in [Requirements](#requirements).
+- **It sits on "setting up your account" and you want to see what it is doing.** Open
+  `~/.config/opencode/bara-setup.log`. It lists the checks it ran, anything missing (Node.js, a
+  browser, the registrar), how many accounts are ready, the helper's own output, and the path to
+  the helper's full log for the current run. The setup screen shows the same path.
 - **A turn stops and says the key is rate limited.** Every key in the pool was out of quota at that
   moment, so it stopped after a short wait instead of sitting on the limit. Try again once it clears.
 - **It says many free accounts are sharing this network address.** The provider caps how many free
@@ -184,7 +189,7 @@ To remove everything: delete `~/.local/bin/opencode-bar`, then those files and f
   accounts are sharing one address. It does not change your chat, and it writes what it did to
   `~/.local/share/opencode/bara-hop-warp/warp.log`.
 - **It still cannot answer after a while.** Check the pool file
-  `~/.config/opencode/bara-hop-pool.txt` is not empty, then restart with
+  `~/.config/opencode/bara-pool.txt` is not empty, then restart with
   `opencode-bar service restart`.
 - **Alpine or another musl Linux.** The release ships glibc builds only. There is no musl asset.
 - **You upgraded the binary and nothing changed.** Run `opencode-bar service restart` once, because a
