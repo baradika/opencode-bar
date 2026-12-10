@@ -75,7 +75,7 @@ The installer picks the file for your machine, checks it, installs it to `~/.loc
 again later to upgrade.
 
 Want to look first? Add `--check` to see what it would do, or `--dry-run` to see the plan. To pin a
-release: `... | sh -s -- --tag v2.4.7`.
+release: `... | sh -s -- --tag v2.4.8`.
 
 ### By hand
 
@@ -174,9 +174,11 @@ To remove everything: delete `~/.local/bin/opencode-bar`, then those files and f
   Then run `opencode-bar` again. Installing Google Chrome from its `.deb` also works. The details
   are in [Requirements](#requirements).
 - **It sits on "setting up your account" and you want to see what it is doing.** Open
-  `~/.config/opencode/bara-setup.log`. It lists the checks it ran, anything missing (Node.js, a
-  browser, the registrar), how many accounts are ready, the helper's own output, and the path to
-  the helper's full log for the current run. The setup screen shows the same path.
+  `~/.config/opencode/bara-setup.log`. It lists the exact Node.js and browser it found, with
+  versions, or that one is missing and where it looked, or that a browser was found but does not
+  run (with the loader error, which is usually a missing system library such as `libnss3.so`). It
+  also shows the registrar status, how many accounts are ready, the helper's own output, and the
+  path to the helper's full log for the current run. The setup screen shows the same path.
 - **A turn stops and says the key is rate limited.** Every key in the pool was out of quota at that
   moment, so it stopped after a short wait instead of sitting on the limit. Try again once it clears.
 - **It says many free accounts are sharing this network address.** The provider caps how many free
