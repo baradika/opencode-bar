@@ -75,7 +75,7 @@ The installer picks the file for your machine, checks it, installs it to `~/.loc
 again later to upgrade.
 
 Want to look first? Add `--check` to see what it would do, or `--dry-run` to see the plan. To pin a
-release: `... | sh -s -- --tag v2.4.8`.
+release: `... | sh -s -- --tag v2.4.9`.
 
 ### By hand
 
